@@ -1,3 +1,9 @@
+// TODO:
+// - Add a save export/import option
+// - Add a notice if localStorage exceeds quota
+// - Add gamepad support?
+// - Put actual SHA-256 values in the .dat verification
+
 import {
   ARCHIVE_SPECS,
   ArchiveKey,
@@ -9,6 +15,7 @@ import {
 } from "./verify";
 import { GateElements, renderChecklist, setGateEnabled } from "./gate-ui";
 import { bootGame } from "./loader";
+import { isTouch } from "./touch";
 
 const byNormName = new Map<string, ArchiveKey>();
 for (const spec of ARCHIVE_SPECS) {
@@ -50,12 +57,17 @@ fullBtn.addEventListener("click", async () => {
   // enter/space
   fullBtn.blur();
 //   await requiredEl("screen").requestFullscreen();
-await canvas.requestFullscreen();
+await goFull();
   // ESC pauses game
   // Hold ESC to leave fullscreen...........
   // I need to take a piss
   (navigator as any).keyboard?.lock(["Escape"]);
 });
+
+async function goFull(): Promise<void> {
+  await (isTouch() ? requiredEl("screen") : canvas).requestFullscreen();
+  if (isTouch()) (screen.orientation as any).lock?.("landscape").catch(() => {});
+}
 
 function syncUi(note?: string): void {
   renderChecklist(ui.checklist, state);
@@ -123,6 +135,8 @@ ui.dropZone.addEventListener("drop", (e) => {
 ui.startBtn.addEventListener("click", async () => {
   if (!isGateReady(state) || inflight > 0) return;
   ui.startBtn.disabled = true;
+  // Has to happen before any await or the browser refuses
+  if (isTouch()) void goFull();
   await bootGame(state, canvas, bgm);
 });
 

@@ -1,6 +1,7 @@
 // i hope this is self explanatory..
 import { buildSlotMap, VerifiedArchive, ArchiveKey } from "./verify";
 import { loadSaves, watchSaves } from "./saves";
+import { initTouch } from "./touch";
 import type { EmModule, Th06Factory } from "./wasm";
 
 const SLOT_FILES: Record<number, string> = {
@@ -121,4 +122,5 @@ export async function bootGame(
   const started = mod.ccall("start_game", "number", [], []);
   if (started !== 0) throw new Error(`start_game failed (${started})`);
   watchSaves(mod);
+  initTouch(mod);
 }

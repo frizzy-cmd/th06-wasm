@@ -49,5 +49,4 @@ export function watchSaves(mod: EmModule): void {
   addEventListener("pagehide", dump);
 }
 
-// I have no idea if saving works or not. So this is just a assumption, it doesnt give out any errors though
-// 27/12/2026
+// Saves work.

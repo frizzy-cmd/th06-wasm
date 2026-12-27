@@ -66,8 +66,75 @@ canvas {
 	background: #000;
 }
 
+#screen {
+  position: relative;
+}
+
 #screen:fullscreen {
   background: #000;
+}
+
+#touch {
+  display: none;
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+  user-select: none;
+}
+
+#touch.on {
+  display: block;
+}
+
+#stick-zone {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 40%;
+  touch-action: none;
+}
+
+#stick {
+  display: none;
+  position: absolute;
+  width: 110px;
+  height: 110px;
+  margin: -55px 0 0 -55px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+#stick i {
+  position: absolute;
+  top: 33px;
+  left: 33px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+#pads {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  display: grid;
+  grid-template-columns: 76px 76px;
+  gap: 10px;
+}
+
+#pads button {
+  height: 76px;
+  border-radius: 50%;
+  opacity: 0.6;
+  touch-action: none;
+}
+
+#pads button[data-bit="1"] {
+  grid-column: span 2;
+  border-radius: 38px;
 }
 
 #screen:fullscreen canvas {

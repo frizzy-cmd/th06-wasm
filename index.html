@@ -4,6 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>th06-wasm</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="stylesheet" href="./mayterial.css" />
     <link rel="stylesheet" href="./styles.css" />
@@ -36,7 +39,19 @@
         <button id="start-btn" class="primary" type="button" disabled>Load game</button>
       </div>
 
-      <canvas id="canvas" width="640" height="480"></canvas>
+      <div id="screen">
+        <canvas id="canvas" width="640" height="480"></canvas>
+        <div id="touch">
+          <div id="stick-zone"><div id="stick"><i></i></div></div>
+          <div id="pads">
+            <button type="button" data-bit="8">Pause</button>
+            <button type="button" id="auto-btn" class="is-on">Auto</button>
+            <button type="button" data-bit="4">Focus</button>
+            <button type="button" data-bit="2">Bomb</button>
+            <button type="button" data-bit="1">Shot</button>
+          </div>
+        </div>
+      </div>
     </main>
     
     <footer class="site-footer">
