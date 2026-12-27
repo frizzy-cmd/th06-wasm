@@ -1,0 +1,95 @@
+/* Gate */
+
+:root {
+	color-scheme: dark;
+	--max-w: 720px;
+}
+
+.drop-zone {
+	margin-top: 16px;
+	text-align: center;
+	border-style: dashed;
+}
+
+.drop-zone.over {
+	border-color: var(--link);
+}
+
+.actions {
+	display: flex;
+	gap: 8px;
+	justify-content: center;
+}
+
+.btn {
+	background: var(--surface-2);
+	color: var(--heading);
+	border: 1px solid var(--border);
+	border-radius: 4px;
+	padding: 8px 14px;
+	font-size: 0.9rem;
+	cursor: pointer;
+}
+
+.btn:hover {
+	border-color: var(--link);
+}
+
+.checklist {
+	list-style: none;
+	padding: 0;
+	margin: 16px 0;
+	background: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: 6px;
+}
+
+.checklist li {
+	padding: 8px 12px;
+	border-bottom: 1px solid var(--border);
+	font-size: 0.8rem;
+}
+
+.checklist li:last-child {
+	border-bottom: none;
+}
+
+canvas {
+	display: block;
+	/* border-box squeezes 640px into 638 and mangles thin pixels */
+	box-sizing: content-box;
+	width: 640px;
+	max-width: 100%;
+	height: auto;
+	margin: 0 auto;
+	border: 1px solid var(--border);
+	background: #000;
+}
+
+#screen:fullscreen {
+  background: #000;
+}
+
+#screen:fullscreen canvas {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none;
+  border: 0;
+  object-fit: contain;
+}
+
+.site-footer {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: var(--gap);
+	margin-top: 20px;
+	padding-top: var(--gap);
+	border-top: 1px solid var(--border);
+	color: var(--muted);
+	font-size: 0.85rem;
+	text-align: center;
+}
+
+/* canvas is 640x480 */

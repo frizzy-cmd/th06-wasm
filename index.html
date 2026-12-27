@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>th06-wasm</title>
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="stylesheet" href="./mayterial.css" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="wrap">
+      <h1>Touhou Koumakyou ~ the Embodiment of Scarlet Devil | WASM Port</h1>
+      <p class="lead">All uploads in this website are LOCAL! No data is sent to anyone whatsoever.</p>
+
+      <section id="drop-zone" class="panel drop-zone">
+        <p>Drop your 紅魔郷*.DAT files or game folder here</p>
+        <p>Uploading only .dat files will not provide BGM, Uploading game folder will provide BGM</p>
+        <div class="actions">
+          <label class="btn">
+            Pick files
+            <input id="file-input" type="file" multiple hidden />
+          </label>
+          <label class="btn">
+            Pick folder
+            <input id="folder-input" type="file" webkitdirectory directory multiple hidden />
+          </label>
+        </div>
+      </section>
+
+      <ul id="checklist" class="checklist"></ul>
+
+      <div class="foot">
+        <span id="status-line">Waiting for files...</span>
+        <button id="full-btn" type="button">Enter fullscreen</button>
+        <button id="start-btn" class="primary" type="button" disabled>Load game</button>
+      </div>
+
+      <canvas id="canvas" width="640" height="480"></canvas>
+    </main>
+    
+    <footer class="site-footer">
+        Made by <a href="https://github.com/frizzy-cmd" target="_blank" rel="noopener noreferrer">Maylan</a> •
+        <a href="https://github.com/frizzy-cmd/th06-wasm" target="_blank" rel="noopener noreferrer">Source code</a> •
+        <a href="./legal.html">Legal</a>
+      </footer>
+    </main>
+
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

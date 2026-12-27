@@ -1,0 +1,11 @@
+node_modules/
+dist/
+
+public.dist backup/
+.wrangler/
+.dev.vars
+
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
