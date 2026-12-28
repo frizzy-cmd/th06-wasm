@@ -160,3 +160,16 @@ canvas {
 }
 
 /* canvas is 640x480 */
+
+.title-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.site-icon {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
